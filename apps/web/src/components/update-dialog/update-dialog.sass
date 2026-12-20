@@ -1,0 +1,132 @@
+.update-dialog .dialog-body > .scroll-container-content
+  display: flex
+  flex-direction: column
+  gap: var(--space-lg)
+
+  // Keep the corner close control clear of progress and custom preview content.
+  &:not(:has(> .update-panel:first-child > .update-release-notes:first-child))
+    padding-block-start: var(--space-xl)
+
+.update-panel
+  display: grid
+  gap: var(--space-lg)
+  min-width: 0
+
+.update-description
+  color: var(--color-text-secondary)
+  margin: 0
+
+.update-release-notes
+  display: grid
+  gap: var(--space-lg)
+  color: var(--color-text)
+
+.update-release-notes .dialog-section
+  --update-list-marker-color: var(--color-accent)
+
+  &.update-release-category-new
+    --update-list-marker-color: var(--color-status-success)
+
+  &.update-release-category-fixes
+    --update-list-marker-color: var(--color-status-warning)
+
+  &.update-release-category-removed
+    --update-list-marker-color: var(--color-status-error)
+
+  // Keep outside markers inside the section's padded content area.
+  .markdown-content > ul:not(.contains-task-list)
+    padding-inline-start: 1em
+
+  .markdown-content li
+    color: var(--color-text-secondary)
+
+    &::marker
+      color: var(--update-list-marker-color)
+
+    strong
+      color: var(--color-text)
+
+.update-release-title
+  margin: 0
+  padding-inline-end: var(--space-xl)
+  font-size: var(--font-size-2xl)
+  line-height: var(--line-height-xl)
+  font-weight: var(--font-weight-semi-bold)
+  overflow-wrap: anywhere
+
+.update-release-meta
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: var(--space-sm)
+
+  > time
+    display: inline-flex
+
+.update-steps
+  list-style: none
+  padding: 0
+  margin: 0
+  display: grid
+  gap: var(--space-md)
+
+  > li
+    display: grid
+    gap: var(--space-sm)
+
+  p
+    margin: 0
+    font-size: var(--font-size-sm)
+    color: var(--color-text-secondary)
+
+.update-step-heading,
+.update-actions
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: var(--space-sm)
+
+.update-step-heading > span
+  color: var(--color-text-secondary)
+  font-size: var(--font-size-sm)
+
+  &:last-child
+    margin-left: auto
+
+.update-step-heading > strong
+  color: var(--color-text)
+
+.update-step-heading > .update-step-marker
+  display: grid
+  place-items: center
+  width: 24px
+  height: 24px
+  flex: 0 0 24px
+  box-sizing: border-box
+  border: 1px solid var(--color-border)
+  border-radius: var(--border-radius-pill)
+
+.update-steps > [data-status='completed'] .update-step-marker
+  color: var(--color-success)
+  background: var(--color-success-soft)
+
+.update-steps > [data-status='running'] .update-step-marker
+  color: var(--color-accent)
+  border-color: var(--color-accent)
+
+.update-step-content
+  display: grid
+  gap: var(--space-sm)
+  padding-left: calc(24px + var(--space-sm))
+
+.update-dialog .dialog-footer > .update-actions
+  width: 100%
+  justify-content: flex-end
+
+@media (max-width: 480px)
+  .update-dialog .dialog-footer
+    flex-wrap: wrap
+
+    > .button,
+    .update-actions > .button
+      flex: 1 1 auto

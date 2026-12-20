@@ -1,0 +1,8 @@
+{
+  "temporaryContext": {
+    "defaultDays": 6,
+    "maximumDays": 40,
+    "maxItems": 10,
+    "tokenBudget": 4096
+  }
+}
